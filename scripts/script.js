@@ -1,4 +1,5 @@
-// Mobile Navigation Toggle
+import { getAllServices, getWorkingHours } from './database.js';
+
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-menu');
 const hamburger = document.querySelector('.hamburger');
@@ -121,3 +122,21 @@ activeStyle.textContent = `
     }
 `;
 document.head.appendChild(activeStyle);
+
+
+async function loadServices() {
+    const services = await getAllServices();
+    const hours = await getWorkingHours();
+    const servicesContainer = document.getElementsByClassName('services-grid')[0];
+
+    services.forEach(service => {
+        servicesContainer.innerHTML += `
+        <div class="service-card">
+            <h3>${service.name}</h3>
+            <p>${service.description}</p>
+            <p>${service.price}</p>
+        </div>`;
+    });
+}
+
+loadServices();
